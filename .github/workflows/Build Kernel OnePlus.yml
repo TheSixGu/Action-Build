@@ -715,11 +715,11 @@ jobs:
           else
             USE_HASH="$GIT_HASH"
           fi
-                 if [[ -z "$KSU_CUSTOM_TAG" ]]; then
-         VERSION_FULL="v$KSU_VERSION_TAG-$USE_HASH@$KSU_BUILTIN_BRANCH"
-       else
-         VERSION_FULL="v$KSU_VERSION_TAG-$USE_HASH@$KSU_CUSTOM_TAG"
-       fi
+          if [[ -z "$KSU_CUSTOM_TAG" ]]; then
+            VERSION_FULL="v$KSU_VERSION_TAG-$USE_HASH@$KSU_BUILTIN_BRANCH"
+          else
+            VERSION_FULL="v$KSU_VERSION_TAG-$USE_HASH@$KSU_CUSTOM_TAG"
+          fi
 
           ESC_VERSION_FULL=$(printf '%s' "$VERSION_FULL" | sed 's/[&|\\/]/\\&/g')
           ESC_KSU_VERSION_TAG=$(printf '%s' "$KSU_VERSION_TAG" | sed 's/[&|\\/]/\\&/g')
