@@ -747,6 +747,10 @@ jobs:
           grep -nE '^(REPO_OWNER|REPO_NAME|REPO_BRANCH|KSU_VERSION_API|KSU_VERSION_FULL|VERSION_TAG|GIT_BIN|CURL_BIN)' kernel/kbuild-config/version.mk
           echo "::endgroup::"
 
+      - name: Preserve Seccomp Filter (SukiSU-Nova builtin)
+        run: |
+          python3 "$GITHUB_WORKSPACE/scripts/preserve-sukisu-nova-seccomp.py" "$KSU_DIR/kernel/hook/lsm_hook.c"
+     
       - name: Apply Patches SukiSU Nova
         env:
           FILE: ${{ github.event.inputs.FILE }}
