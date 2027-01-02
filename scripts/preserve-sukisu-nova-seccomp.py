@@ -81,6 +81,9 @@ def main() -> int:
         return 0
 
     count = source.count(OLD)
+    if count == 0:
+        print("No legacy manager seccomp branches found; keeping existing upstream seccomp logic")
+        return 0
     if count != 3:
         print(f"Expected 3 manager disable_seccomp branches, found {count}")
         return 1
