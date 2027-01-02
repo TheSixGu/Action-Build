@@ -751,7 +751,23 @@ jobs:
               patch -p1 < 10_enable_susfs_for_ksu.patch || true
             )
           fi
+          python3 - "$KSU_DIR/kernel/hook/setuid_hook.c" <<'PY'
+          import re
+          import sys
+          from pathlib import Path
 
+          path = Path(sys.argv[1])
+          source = path.read_text(encoding="utf-8")
+          pattern = r"(if \(likely\(ksu_is_manager_appid_valid\(\)\) && unlikely\(is_uid_manager\(ruid\)\)\) \{\n)\s*disable_seccomp\(\);\n"
+          patched, count = re.subn(pattern, r"\1", source)
+          if count == 0:
+              print("setuid_hook.c has no legacy SUSFS manager handlers; keep existing allow-cache logic")
+          elif count != 2:
+              raise SystemExit(f"unexpected manager branch count: {count}")
+          else:
+              path.write_text(patched, encoding="utf-8", newline="\n")
+              print("Preserved seccomp filter for the KernelSU manager process")
+          PY
           cd ./common
 
           if [ "${{ github.event.inputs.SUSFS_META }}" != "-1" ]; then
