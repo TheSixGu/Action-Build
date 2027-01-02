@@ -104,7 +104,7 @@ on:
         type: string
         description: "管理器分支名(必填)/内置分支名(必填)/自定义版本标识(留空不修改)/回退分支提交哈希版本(留空不修改)//Manager Branch name (Required) / Builtin branch name (Required) / Custom version identifier (Leave blank to not modify) / Rollback branch commit hash version (Leave blank to not modify)"
         required: false
-        default: "main/builtin/TheLgg/"
+        default: "main/main/TheLgg/"
       LZ4_UPDATE:
         type: boolean
         description: "是否升级LZ4到上游最新？//Upgrade LZ4 to the latest upstream?"
@@ -1062,6 +1062,8 @@ jobs:
           # SUSFS配置
           if [ "${{ github.event.inputs.SUSFS_META }}" != "-1" ]; then
             kcfg_set "CONFIG_KSU_SUSFS=y"
+            kcfg_set "CONFIG_KSU_HOOK_SUSFS_INLINE=y"
+            kcfg_set "CONFIG_KSU_HOOK_TRACEPOINT=n"
             kcfg_set "CONFIG_KSU_SUSFS_SUS_PATH=y"
             kcfg_set "CONFIG_KSU_SUSFS_SUS_MAP=y"
             kcfg_set "CONFIG_KSU_SUSFS_SUS_MOUNT=y"
