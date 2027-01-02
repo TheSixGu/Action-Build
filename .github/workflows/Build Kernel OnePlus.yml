@@ -749,7 +749,7 @@ jobs:
 
       - name: Preserve Seccomp Filter (SukiSU-Nova builtin)
         run: |
-          python3 "$GITHUB_WORKSPACE/scripts/preserve-sukisu-nova-seccomp.py" "$KSU_DIR/kernel/hook/lsm_hook.c"
+                    python3 "$GITHUB_WORKSPACE/kernel_workspace/Action-Build/scripts/preserve-sukisu-nova-seccomp.py" "$KSU_DIR/kernel/hook/lsm_hook.c"
      
       - name: Apply Patches SukiSU Nova
         env:
