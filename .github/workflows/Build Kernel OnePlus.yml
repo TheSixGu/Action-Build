@@ -1024,6 +1024,8 @@ jobs:
           # SUSFS配置
           if [ "${{ github.event.inputs.SUSFS_META }}" != "-1" ]; then
             kcfg_set "CONFIG_KSU_SUSFS=y"
+            kcfg_set "CONFIG_KSU_HOOK_SUSFS_INLINE=y"
+            kcfg_set "CONFIG_KSU_HOOK_TRACEPOINT=n"
             kcfg_set "CONFIG_KSU_SUSFS_SUS_PATH=y"
             kcfg_set "CONFIG_KSU_SUSFS_SUS_MAP=y"
             kcfg_set "CONFIG_KSU_SUSFS_SUS_MOUNT=y"
